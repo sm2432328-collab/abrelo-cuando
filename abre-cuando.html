@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abre cuando… 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3b2a;--paper:#fbf2d9;--red:#c0463f;--tan:#e6c27a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Patrick Hand","Comic Sans MS",cursive;color:var(--ink);font-size:1.25rem;text-align:center;padding:24px 16px 40px;
+background:#efe3c2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1{margin:6px 0 4px;font-weight:400;font-size:clamp(2.2rem,8vw,3.6rem);color:var(--red);transform:rotate(-2deg);text-shadow:3px 3px 0 var(--tan)}
+.sub{margin:0 auto 22px;max-width:460px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px;max-width:660px;margin:0 auto}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.it{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+.it:focus-visible,.close:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
+.env{position:relative;width:100%;height:105px}
+.env .b{position:absolute;inset:0;background:var(--tan);border:3px solid var(--ink);border-radius:6px;box-shadow:4px 5px 0 var(--ink)}
+.env .f{position:absolute;left:0;right:0;top:0;height:62%;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s}
+.env .f::after{content:"";position:absolute;inset:0;background:#d9a95a;clip-path:polygon(3% 0,97% 0,50% 88%)}
+.env .e{position:absolute;left:50%;top:26%;transform:translateX(-50%);font-size:1.7rem}
+.it:hover .env{transform:rotate(-2deg)}
+.it.op .f{transform:rotateX(180deg)}
+#m{position:fixed;inset:0;background:rgba(40,30,20,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#m.on{display:flex}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:8px;padding:24px 22px;max-width:520px;max-height:90vh;overflow:auto;box-shadow:7px 8px 0 var(--ink);transform:rotate(-1deg);animation:rise .5s ease-out both;text-align:left}
+.card h2{margin:0 0 10px;font-weight:400;color:var(--red);font-size:1.8rem;text-align:center}
+.card p{margin:0 0 12px;line-height:1.45;font-size:1.3rem}
+.card .nota{font-size:1.05rem;opacity:.8;text-align:center}
+.close{display:block;margin:12px auto 0;background:var(--tan);border:3px solid var(--ink);border-radius:12px 8px 14px 8px;padding:8px 22px;font-size:1.2rem;box-shadow:3px 5px 0 var(--ink)}
+@keyframes rise{from{transform:translateY(40px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.env .f{transition:none}}
+</style>
+</head>
+<body>
+<h1>Abre cuando… 💘</h1>
+<p class="sub">Escogí estas cartas para ti, Manu. Ábrelas solo si quieres y cuando quieras. No tienes que responder nada.</p>
+<div class="grid" id="g"></div>
+<div id="m" role="dialog" aria-modal="true"><div class="card" id="c"></div></div>
+<script>
+/* ✏️ Cambia aquí los textos por tus propias palabras */
+const CARTAS=[
+ {e:'🌧️',t:'Abre cuando estés triste',x:[
+  'Manu, si estás leyendo esto es porque hoy no es un buen día, y lo siento mucho.',
+  'No tienes que estar bien ni explicar nada. Lo que sientes importa, y los días tristes también pasan.',
+  'Respira, toma agua y, si puedes, deja que alguien a quien quieras te acompañe. Eres mucho más valioso de lo que hoy te hace sentir. 💘']},
+ {e:'🤒',t:'Abre cuando no te sientas bien',x:[
+  'Si estás enfermo o te sientes mal, lo único importante hoy es que descanses.',
+  'Toma agua, come algo suave, duerme lo que puedas y no te exijas nada. Si algo te preocupa, cuéntaselo a tu familia o a un médico.',
+  'Ojalá te sientas mejor muy pronto. 💘']},
+ {e:'🌞',t:'Abre cuando estés feliz',x:[
+  '¡Si estás leyendo esto es porque estás feliz! Me alegra muchísimo.',
+  'Disfruta el momento, te lo mereces totalmente. Que esa sonrisa te dure todo el día. 🔥']},
+ {e:'📚',t:'Abre cuando estés estresado',x:[
+  'Sé que a veces todo se junta y pesa. No tienes que poder con todo hoy.',
+  'Hazlo por partes, descansa cuando lo necesites y recuerda que eres capaz. Estoy orgullosa de ti. 💘']},
+ {e:'🤍',t:'Abre cuando no quieras hablar conmigo',x:[
+  'Si no tienes ganas de hablar conmigo, está bien. De verdad.',
+  'No tienes que responder esto ni explicarme nada. Solo quería que supieras que te quiero, que respeto tu espacio y que te deseo cosas bonitas.',
+  'Aquí estaré cuando tú quieras, sin ninguna prisa. 💘']}
+];
+const $=id=>document.getElementById(id);
+let from=null;
+CARTAS.forEach((k,n)=>{
+  const b=document.createElement('button');b.className='it';
+  b.innerHTML='<div class="env"><div class="b"></div><div class="f"></div><span class="e">'+k.e+'</span></div><span>'+k.t+'</span>';
+  b.onclick=()=>{from=b;b.classList.add('op');setTimeout(()=>{
+    $('c').innerHTML='<h2>'+k.t+'</h2>'+k.x.map(p=>'<p>'+p+'</p>').join('')+'<p class="nota">No tienes que responder 💌</p><button class="close" id="x">Cerrar</button>';
+    $('m').classList.add('on');$('x').focus();$('x').onclick=close},550)};
+  $('g').appendChild(b);
+});
+function close(){$('m').classList.remove('on');if(from){from.classList.remove('op');from.focus()}}
+$('m').onclick=e=>{if(e.target.id==='m')close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
